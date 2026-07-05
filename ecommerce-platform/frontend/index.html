@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopStack — Microservices Storefront</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Archivo:wght@500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">SS</span>
+    <span class="brand-name">ShopStack</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-view="catalog">Catalog</button>
+    <button class="tab" data-view="cart">Cart <span id="cart-count" class="count-badge">0</span></button>
+    <button class="tab" data-view="orders">Orders</button>
+  </nav>
+  <div class="user-chip">USER&nbsp;<span id="user-id">u-101</span></div>
+</header>
+
+<main>
+
+  <!-- CATALOG VIEW -->
+  <section id="view-catalog" class="view active">
+    <div class="section-heading">
+      <h1>Product Catalog</h1>
+      <p class="section-sub">Live from <code>catalog-service</code> via the API gateway</p>
+    </div>
+    <div id="product-grid" class="product-grid">
+      <!-- product cards injected by app.js -->
+    </div>
+  </section>
+
+  <!-- CART VIEW -->
+  <section id="view-cart" class="view">
+    <div class="section-heading">
+      <h1>Your Cart</h1>
+      <p class="section-sub">Synced with <code>cart-service</code></p>
+    </div>
+    <div class="receipt-wrap">
+      <div id="receipt" class="receipt">
+        <div class="receipt-row receipt-head">
+          <span>ITEM</span><span>QTY</span><span>PRICE</span>
+        </div>
+        <div id="receipt-lines"></div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-row receipt-total">
+          <span>TOTAL</span><span></span><span id="cart-total">$0.00</span>
+        </div>
+      </div>
+      <button id="checkout-btn" class="btn-primary" disabled>Checkout &amp; Pay</button>
+      <p id="checkout-status" class="status-msg"></p>
+    </div>
+  </section>
+
+  <!-- ORDERS VIEW -->
+  <section id="view-orders" class="view">
+    <div class="section-heading">
+      <h1>Order History</h1>
+      <p class="section-sub">Fulfilled by <code>order-service</code> + <code>payment-service</code></p>
+    </div>
+    <div id="orders-list" class="orders-list">
+      <p class="empty-note">No orders yet. Place one from your cart.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>ShopStack — FastAPI microservices demo</span>
+  <span class="footer-dot">•</span>
+  <span>Gateway: <code id="gateway-url">/api</code></span>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
